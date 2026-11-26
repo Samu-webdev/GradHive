@@ -15,8 +15,15 @@ php artisan config:clear
 php artisan route:clear
 php artisan migrate --force
 
+echo "=== DIAG ==="
+echo "RUN_SEED=${RUN_SEED:-NON DEFINI}"
+echo "DEMO_PASSWORD defini: $([ -n "$DEMO_PASSWORD" ] && echo oui || echo NON)"
+php artisan config:show gradhive || true
+php artisan db:show --counts || true
+echo "=== FIN DIAG ==="
+
 if [ "$RUN_SEED" = "true" ]; then
-  php artisan db:seed --force
+  php artisan db:seed --force -vvv
 fi
 
 php artisan config:cache
