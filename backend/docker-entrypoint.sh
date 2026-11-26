@@ -18,7 +18,6 @@ php artisan migrate --force
 echo "=== DIAG ==="
 echo "RUN_SEED=${RUN_SEED:-NON DEFINI}"
 echo "DEMO_PASSWORD defini: $([ -n "$DEMO_PASSWORD" ] && echo oui || echo NON)"
-php artisan config:show gradhive || true
 php artisan db:show --counts || true
 echo "=== FIN DIAG ==="
 
