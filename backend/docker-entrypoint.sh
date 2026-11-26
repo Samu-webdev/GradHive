@@ -1,16 +1,19 @@
 #!/bin/sh
 set -e
 
-mkdir -p storage/framework/cache/data \
+export VIEW_COMPILED_PATH="${VIEW_COMPILED_PATH:-/tmp/views}"
+
+mkdir -p "$VIEW_COMPILED_PATH" \
+         storage/framework/cache/data \
          storage/framework/sessions \
          storage/framework/views \
          storage/logs \
          bootstrap/cache
-chmod -R 775 storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache "$VIEW_COMPILED_PATH"
 
 php artisan config:clear
+php artisan route:clear
 php artisan migrate --force
-php artisan db:seed --force || true
 php artisan config:cache
 php artisan route:cache
 
