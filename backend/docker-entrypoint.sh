@@ -14,6 +14,11 @@ chmod -R 775 storage bootstrap/cache "$VIEW_COMPILED_PATH"
 php artisan config:clear
 php artisan route:clear
 php artisan migrate --force
+
+if [ "$RUN_SEED" = "true" ]; then
+  php artisan db:seed --force
+fi
+
 php artisan config:cache
 php artisan route:cache
 
