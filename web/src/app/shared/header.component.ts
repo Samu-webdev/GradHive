@@ -67,9 +67,9 @@ import { TranslatePipe } from './translate.pipe';
     .bar { background: rgba(255,255,255,.88); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; position: sticky; top: 0; z-index: 30; transition: border-color .25s, box-shadow .25s; }
     .bar.scrolled { border-color: var(--line); box-shadow: 0 6px 24px rgba(30,90,140,.07); }
     .inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; width: 100%; }
-    .brand-search { display: flex; min-width: 0; flex: 0 1 490px; align-items: center; }
+    .brand-search { display: contents; }
     .brand { flex-shrink: 0; text-decoration: none; }
-    .global-search { display: flex; flex: 1 1 auto; min-width: 150px; width: auto; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: #f9fcfe; }
+    .global-search { display: flex; flex: 0 1 360px; width: min(360px, 30vw); min-width: 150px; margin: 0 auto; align-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: #f9fcfe; }
     .global-search:focus-within { border-color: var(--sky-400); box-shadow: 0 0 0 3px rgba(91,192,245,.16); }
     .global-search input { min-width: 0; padding: .48rem .35rem .48rem .9rem; border: 0; outline: 0; background: transparent; box-shadow: none; font-size: .82rem; }
     .global-search input:focus { box-shadow: none; }
@@ -77,7 +77,7 @@ import { TranslatePipe } from './translate.pipe';
     .global-search button:hover { background: var(--sky-700); }
     .global-search button span { font-size: 1.3rem; line-height: 1; transform: rotate(-20deg); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
-    nav { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: .15rem; flex-wrap: nowrap; white-space: nowrap; }
+    nav { display: flex; flex: 0 0 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: .15rem; flex-wrap: nowrap; white-space: nowrap; }
     nav > a:not(.btn) { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .94rem; padding: .45rem .55rem; border-radius: 999px; transition: background .2s, color .2s; }
     nav > a:not(.btn):hover { background: var(--sky-50); color: var(--sky-700); } nav > a.active { background: var(--sky-100); color: var(--sky-700); }
     .sep { width: 1px; height: 24px; background: var(--line); margin: 0 .25rem; }
@@ -99,9 +99,11 @@ import { TranslatePipe } from './translate.pipe';
       nav.open { display: flex; animation: pop .2s var(--ease); } .sep { display: none; } nav .btn { flex-shrink: 0; white-space: nowrap; } .drop { position: static; box-shadow: none; margin-top: .4rem; }
     }
     @media (max-width: 960px) {
-      .brand-search { flex: 1; gap: .55rem; }
+      .brand-search { display: contents; }
       .brand-search app-logo { transform: scale(.88); transform-origin: left center; }
-      .global-search { width: min(45vw, 205px); }
+
+      .global-search { flex: 0 1 220px; width: min(45vw, 220px); min-width: 100px; margin: 0 auto; }
+
       .global-search input { padding-left: .65rem; font-size: .72rem; }
       .global-search button { flex-basis: 31px; width: 31px; height: 31px; }
       .inner { gap: .25rem; }

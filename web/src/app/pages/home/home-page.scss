@@ -153,3 +153,63 @@
     .closing-card > .btn { grid-column: 1 / -1; width: 100%; }
   }
 }
+/* ===== GradHive : finition visuelle de la page d'accueil ===== */
+
+.home {
+  .hero {
+    background:
+      radial-gradient(ellipse at 5% 10%, rgba(143, 210, 246, .32), transparent 38%),
+      radial-gradient(ellipse at 95% 85%, rgba(191, 229, 250, .24), transparent 35%),
+      #fff;
+  }
+
+  .copy h1 {
+    letter-spacing: -.07em;
+    line-height: 1.02;
+  }
+
+  .photo-frame {
+    min-height: 510px;
+    border-radius: 30px;
+    box-shadow: 0 30px 75px rgba(25, 91, 130, .22);
+  }
+
+  .proof {
+    border-radius: 20px;
+    box-shadow: 0 20px 55px rgba(15, 46, 74, .10);
+  }
+
+  .feature-tile,
+  .activity-card,
+  .position-card {
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(30, 90, 140, .065);
+  }
+
+  .feature-tile:hover,
+  .activity-card:hover,
+  .position-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(30, 90, 140, .13);
+  }
+
+  .opportunities {
+    background:
+      radial-gradient(ellipse at 90% 20%, rgba(191, 229, 250, .35), transparent 40%),
+      #f2f8fc;
+  }
+
+  .closing-card {
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(30, 90, 140, .07);
+  }
+}
+
+@media (max-width: 600px) {
+  .home {
+    .photo-frame {
+      min-height: 390px;
+      border-radius: 22px;
+    }
+  }
+}
